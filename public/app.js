@@ -1,5 +1,6 @@
+import { NAMES, startLang } from './lang.js';
+
 const $ = (id) => document.getElementById(id);
-const NAMES = { 'hi-IN': 'हिन्दी', 'en-IN': 'English', 'bn-IN': 'বাংলা', 'gu-IN': 'ગુજરાતી', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'mr-IN': 'मराठी', 'od-IN': 'ଓଡ଼ିଆ', 'pa-IN': 'ਪੰਜਾਬੀ', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు' };
 const MAX_BYTES = 4e6;
 const state = { lang: 'hi-IN', words: {}, pages: [], result: null, statement: '', isPdf: false, meanings: {}, recorder: null, audio: null };
 
@@ -264,8 +265,7 @@ $('listen').onclick = listen;
 $('download').onclick = download;
 $('again').onclick = again;
 $('sample').onclick = sample;
-let first = 'hi-IN';
-try { first = localStorage.getItem('lang') ?? first; } catch { /* private mode */ }
-first = NAMES[first] ? first : 'hi-IN';
+const first = startLang();
 $('lang').value = first;
-setLang(first);
+await setLang(first);
+if (new URLSearchParams(location.search).has('sample')) sample();

@@ -63,4 +63,4 @@ To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 - Voice and pages go to Sarvam AI for processing. The app itself stores nothing.
 - This is not legal or financial advice.
 
-Fonts: Noto Sans, under the [SIL Open Font License](public/fonts/OFL.txt).
+Fonts: Noto Sans and Anek, both under the SIL Open Font License ([Noto](public/fonts/OFL.txt), [Anek](public/fonts/web/OFL-Anek.txt)).

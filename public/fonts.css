@@ -1,0 +1,30 @@
+/* One small file per script; the browser fetches only the scripts on screen. Built by scripts/make-web-fonts.py */
+@font-face{font-family:Noto;src:url(/fonts/web/noto-latin.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-024F,U+2010-2027,U+20B9,U+2192,U+2212}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-latin.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-024F,U+2010-2027,U+20B9,U+2192,U+2212}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-devanagari.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-devanagari.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Names;src:url(/fonts/web/name-devanagari.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-bengali.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-bengali.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Names;src:url(/fonts/web/name-bengali.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-gurmukhi.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0A00-0A7F}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-gurmukhi.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0A00-0A7F}
+@font-face{font-family:Names;src:url(/fonts/web/name-gurmukhi.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0A00-0A7F}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-gujarati.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0A80-0AFF}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-gujarati.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0A80-0AFF}
+@font-face{font-family:Names;src:url(/fonts/web/name-gujarati.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0A80-0AFF}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-odia.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0B00-0B7F}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-odia.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0B00-0B7F}
+@font-face{font-family:Names;src:url(/fonts/web/name-odia.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0B00-0B7F}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-tamil.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-tamil.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Names;src:url(/fonts/web/name-tamil.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-telugu.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-telugu.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Names;src:url(/fonts/web/name-telugu.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-kannada.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0C80-0CFF}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-kannada.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C80-0CFF}
+@font-face{font-family:Names;src:url(/fonts/web/name-kannada.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0C80-0CFF}
+@font-face{font-family:Noto;src:url(/fonts/web/noto-malayalam.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0D00-0D7F}
+@font-face{font-family:Anek;src:url(/fonts/web/anek-malayalam.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0D00-0D7F}
+@font-face{font-family:Names;src:url(/fonts/web/name-malayalam.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0D00-0D7F}

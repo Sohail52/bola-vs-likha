@@ -1,71 +1,87 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c2440">
-<meta name="description" content="Check what an insurance agent said against what the policy paper says, in your language.">
-<title>Bola vs Likha: said and written, compared</title>
+<meta name="theme-color" content="#f6b73c">
+<title>Bola vs Likha: what the agent said, what the paper says</title>
+<meta name="description" content="Say what an insurance agent promised and photograph the policy. See and hear what does not match, in 11 languages.">
+<meta property="og:title" content="Bola vs Likha">
+<meta property="og:description" content="The agent said one thing. What does the paper say?">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f6b73c' d='M2 4h16v13H9l-5 5v-5H2z'/><path fill='%231c2440' d='M14 12h16v17H14z'/><path stroke='white' stroke-width='2' d='M17 18h10M17 23h10'/></svg>">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
-<header>
-  <div class="bar">
-    <p class="brand"><span class="b-said">बोला</span><span class="b-written">लिखा</span><span class="b-name">Bola vs Likha</span></p>
-    <label class="lang"><span data-t="ui.language"></span><select id="lang"></select></label>
+<div class="hero">
+  <div class="voice">
+    <header>
+      <a class="brand" href="/"><span class="b-said">बोला</span><span class="b-written">लिखा</span><span class="b-name">Bola vs Likha</span></a>
+    </header>
+    <main class="pitch">
+      <h1 data-t="land.title">The agent said one thing. What does the paper say?</h1>
+      <p data-t="land.sub">Say what you were promised and photograph the policy. See and hear what does not match, before you pay or sign.</p>
+      <div class="go">
+        <a class="btn" href="/check" data-t="land.cta">Check my policy</a>
+        <a class="text" href="/check?sample=1" data-t="ui.sample">Try it with a sample policy</a>
+      </div>
+    </main>
   </div>
-</header>
-<main>
-  <section id="input">
-    <h1 data-t="ui.tagline"></h1>
-    <button type="button" class="link" id="sample" data-t="ui.sample"></button>
+  <div class="proof">
+    <label class="lang"><span data-t="ui.language">Language</span><select id="lang"></select></label>
+    <figure>
+      <blockquote><p data-t="land.said1">Pay just once. It is like an FD.</p></blockquote>
+      <div class="paper" lang="en">
+        <p class="doc">Policy Schedule</p>
+        <dl>
+          <div><dt>Plan</dt><dd><mark>Endowment life insurance</mark></dd></div>
+          <div><dt>Instalment Premium</dt><dd>₹50,000</dd></div>
+          <div><dt>Mode of Premium Payment</dt><dd><mark>Yearly</mark></dd></div>
+          <div><dt>Premium Paying Term</dt><dd><mark>10 years</mark></dd></div>
+        </dl>
+      </div>
+      <figcaption data-t="land.example">Example from a made-up policy</figcaption>
+    </figure>
+  </div>
+</div>
 
-    <div class="step">
-      <h2 data-t="ui.step1"></h2>
-      <p class="help" data-t="ui.step1_help"></p>
-      <button type="button" class="mic" id="mic" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0h2Z"/></svg>
-        <span id="mic-text"></span>
-      </button>
-      <p class="status" id="mic-status" role="status"></p>
-      <label class="field" for="statement" data-t="ui.statement_label"></label>
-      <textarea id="statement" rows="4" maxlength="1500"></textarea>
-    </div>
+<section class="ledger">
+  <h2 data-t="land.compare">What you hear, and what you sign</h2>
+  <div class="row">
+    <blockquote><p data-t="land.said2">Take your money out any time.</p></blockquote>
+    <p class="line" lang="en">The Policy shall acquire a Surrender Value <mark>only after premiums for at least one full Policy Year</mark> have been paid.</p>
+  </div>
+  <div class="row">
+    <blockquote><p data-t="land.said3">The returns are guaranteed.</p></blockquote>
+    <p class="line" lang="en">Future bonuses are <mark>not guaranteed</mark> and depend on the experience of the Company.</p>
+  </div>
+  <div class="trust">
+    <p class="big" data-t="land.trust">You always see the line and its page.</p>
+    <p data-t="land.trust_more">If the paper does not say it, the app tells you so. It does not fill the gap with a guess.</p>
+  </div>
+</section>
 
-    <div class="step">
-      <h2 data-t="ui.step2"></h2>
-      <p class="help" data-t="ui.step2_help"></p>
-      <ul id="pages"></ul>
-      <input type="file" id="files" accept="image/*,application/pdf" multiple class="sr">
-      <label for="files" class="btn ghost" data-t="ui.add_photos"></label>
-    </div>
+<section class="how">
+  <h2 data-t="land.how">Three steps</h2>
+  <ol>
+    <li data-t="land.how1">Say what the agent promised, in your own words.</li>
+    <li data-t="land.how2">Photograph the policy pages, or add a PDF.</li>
+    <li data-t="land.how3">See each promise beside the line in the paper, and the questions to ask.</li>
+  </ol>
+</section>
 
-    <button type="button" class="btn main" id="go" data-t="ui.check"></button>
-    <p class="status" id="status" role="status"></p>
-    <p class="error" id="error" role="alert"></p>
-    <p class="small" data-t="ui.privacy"></p>
-  </section>
+<section class="langs">
+  <h2 data-t="land.langs">In your language</h2>
+  <ul id="names"></ul>
+  <a class="btn" href="/check" data-t="land.cta">Check my policy</a>
+</section>
 
-  <section id="results" hidden>
-    <h1 data-t="ui.results" id="results-title" tabindex="-1"></h1>
-    <p class="summary" id="summary"></p>
-    <div class="actions">
-      <button type="button" class="btn main" id="listen" data-t="ui.listen"></button>
-      <button type="button" class="btn ghost" id="download" data-t="ui.download"></button>
-    </div>
-    <p class="error" id="error2" role="alert"></p>
-    <div id="checks"></div>
-    <h2 data-t="ui.questions"></h2>
-    <ol id="questions"></ol>
-    <h2 data-t="ui.gaps"></h2>
-    <ul id="gaps" class="plain"></ul>
-    <h2 data-t="ui.terms"></h2>
-    <ul id="terms" class="plain"></ul>
-    <p class="small" data-t="ui.disclaimer"></p>
-    <button type="button" class="btn ghost" id="again" data-t="ui.again"></button>
-  </section>
-</main>
-<script type="module" src="/app.js"></script>
+<footer>
+  <p data-t="ui.privacy">Your voice and pages are sent to Sarvam AI to be read. This app does not save them.</p>
+  <p data-t="ui.disclaimer">This compares your words with the pages you gave. It can make mistakes and is not legal or financial advice. Always check the paper itself.</p>
+  <p><a href="https://github.com/Sohail52/bola-vs-likha">GitHub</a></p>
+</footer>
+<script type="module" src="/landing.js"></script>
 </body>
 </html>

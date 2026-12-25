@@ -5,8 +5,11 @@ import { extname, join, normalize } from 'node:path';
 import { Readable } from 'node:stream';
 
 const ROOT = join(import.meta.dirname, '../public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const API = new Set(['transcribe', 'policy', 'compare', 'translate', 'speak', 'report']);
+
+// Same as "cleanUrls" in vercel.json: /check is check.html.
+const page = (p) => (p === '/' ? 'index.html' : extname(p) ? p : `${p}.html`);
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -19,7 +22,7 @@ createServer(async (req, res) => {
     res.writeHead(r.status, Object.fromEntries(r.headers));
     return res.end(Buffer.from(await r.arrayBuffer()));
   }
-  const file = normalize(join(ROOT, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname)));
+  const file = normalize(join(ROOT, page(decodeURIComponent(url.pathname))));
   if (!file.startsWith(ROOT)) return res.writeHead(404).end();
   try {
     const data = await readFile(file);
