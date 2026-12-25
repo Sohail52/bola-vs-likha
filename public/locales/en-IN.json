@@ -128,5 +128,7 @@
  "ask.gap.surrender": "What do I lose if I stop early? Please show me the rule on the paper.",
  "ask.gap.returns": "Are the returns guaranteed? Please show me where this is written.",
  "ask.gap.free_look": "How many days do I have to return this policy?",
- "ui.err.pages": "This has more than 25 pages. Add only the policy schedule and the main conditions pages."
+ "ui.err.pages": "This has more than 25 pages. Add only the policy schedule and the main conditions pages.",
+ "say.no_maturity": "The paper says no money is paid back if you live to the end of the policy.",
+ "say.withdraw_anytime.never": "The paper says you get no money back if you stop this policy early."
 }

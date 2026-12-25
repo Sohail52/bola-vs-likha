@@ -96,3 +96,12 @@ test('the PDF is made in every language', async () => {
   }
   assert.deepEqual(runs('यह FD है।').map((r) => r.script), ['Devanagari', '', 'Devanagari']);
 });
+test('real LIC Jeevan Amar wording: a plan that pays nothing back', () => {
+  const lic = F({ surrender: 'No surrender value will be available under this Plan.', loan: 'No loan will be available under this policy',
+    returns: 'No Maturity Benefit shall be payable on the Life Assured surviving the stipulated Date of Maturity.', product_type: 'Life Term Assurance Plan' });
+  const key = (type) => compare([{ quote: 'q', type, value: 1 }], lic).checks[0];
+  assert.equal(key('withdraw_anytime').say.key, 'say.withdraw_anytime.never');
+  assert.equal(key('returns_guaranteed').say.key, 'say.no_maturity');
+  assert.equal(key('payout_amount').say.key, 'say.no_maturity');
+  for (const t of ['is_deposit', 'loan', 'withdraw_anytime', 'payout_amount']) assert.equal(key(t).verdict, 'mismatch', t);
+});

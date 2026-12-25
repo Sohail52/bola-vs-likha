@@ -58,7 +58,7 @@ To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 ## Limits
 
 - It checks 11 kinds of promise about life insurance. Anything else is reported as "not found", with a question to ask.
-- It has only been tested on a short, made-up sample policy, not yet on real ones.
+- Tested on a made-up sample policy and on one genuine document, LIC's public Jeevan Amar policy wording (16 pages, blank schedule). It has not yet been tested on a customer's own filled-in policy.
 - Hindi wording was hand-corrected. The other nine Indian languages were translated by Sarvam 105B and still need a native speaker's check.
 - Voice and pages go to Sarvam AI for processing. The app itself stores nothing.
 - This is not legal or financial advice.

@@ -1,7 +1,7 @@
 // Translates public/locales/en-IN.json with Sarvam 105B. Run: npm run locales [lang ...]
 // Hindi is corrected by hand, so it is only regenerated when named.
 // Every line must keep its {placeholders}; lines that do not are retried, then reported.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chat } from '../lib/sarvam.js';
 import { LANGS } from '../lib/text.js';
 
@@ -19,7 +19,8 @@ Keep keys unchanged. Keep placeholders such as {years} and {amount} exactly as t
 }
 
 async function make(lang) {
-  const done = {};
+  // Lines already translated are kept. Use --all to redo everything.
+  const done = !all && existsSync(path(lang)) ? JSON.parse(readFileSync(path(lang), 'utf8')) : {};
   for (let round = 0; round < 4; round++) {
     const todo = Object.entries(en).filter(([k]) => !done[k]);
     if (!todo.length) break;
@@ -37,5 +38,6 @@ async function make(lang) {
   console.log(lang, Object.keys(done).length, 'lines', left.length ? `MISSING: ${left}` : '');
 }
 
-const want = process.argv.slice(2);
+const all = process.argv.includes('--all');
+const want = process.argv.slice(2).filter((a) => a !== '--all');
 for (const l of LANGS.filter((l) => l !== 'en-IN' && (want.length ? want.includes(l) : l !== 'hi-IN'))) await make(l);

@@ -72,3 +72,12 @@ test('other websites cannot call the API from a browser', async () => {
   const h = route('t3', { minute: 9, bytes: 100 }, () => json({}));
   assert.equal((await h(req({ origin: 'https://evil.test' }))).status, 403); assert.equal((await h(req({ origin: 'http://x.test' }))).status, 200);
 });
+test('an exception right after the cited line stops a firm verdict (real LIC wording)', () => {
+  const line = 'No surrender value will be available under this Plan.';
+  const said = (rest) => {
+    const f = verify({ surrender: fact(line) }, [page(0, 1, line, rest)]);
+    return compare([{ quote: 'q', type: 'withdraw_anytime', value: null }], f).checks[0].verdict;
+  };
+  assert.equal(said('However, in the following cases an amount shall be refunded as under.'), 'unclear');
+  assert.equal(said('5. Policy Loan: No loan will be available under this policy.'), 'mismatch');
+});
