@@ -105,3 +105,12 @@ test('real LIC Jeevan Amar wording: a plan that pays nothing back', () => {
   assert.equal(key('payout_amount').say.key, 'say.no_maturity');
   for (const t of ['is_deposit', 'loan', 'withdraw_anytime', 'payout_amount']) assert.equal(key(t).verdict, 'mismatch', t);
 });
+test('wording from a paper tried on the live app: a wait before withdrawal, and a named maturity amount', () => {
+  const f = F({ surrender: 'Withdrawals allowed anytime after 1 year, with guaranteed returns.', sum_assured: '₹10,00,000',
+    returns: 'Maturity Benefit: On completion of 15 years, total benefit of ₹10,00,000 will be paid.' });
+  assert.equal(verdict('withdraw_anytime', null, f), 'mismatch');
+  assert.equal(verdict('payout_amount', 1000000, f), 'match');
+  assert.equal(verdict('payout_amount', 2000000, f), 'mismatch');
+  assert.equal(verdict('returns_guaranteed', null, f), 'unclear');
+  assert.equal(verdict('withdraw_anytime', null, F({ surrender: 'You can withdraw at any time.' })), 'unclear');
+});
