@@ -19,6 +19,7 @@ Languages: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
 
 - Sarvam 105B only labels what was said ("pay once", "guaranteed returns"). **Ordinary, tested code decides the verdict** in [`lib/compare.js`](lib/compare.js).
 - If the paper is silent, the answer is "not found". If the wording is vague or the photo was hard to read, it is "not clear".
+- **Every cited line is checked twice.** A second Document AI job reads the full text of each page. If a line is not on the page it points to, the reference is corrected, or the detail is marked unclear and cannot support a verdict. See [`lib/verify.js`](lib/verify.js).
 - A translated clause is dropped if any number in it changed. The original line is always shown.
 - It never says anyone lied. It shows what does not match.
 
@@ -28,6 +29,7 @@ Languages: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
 |---|---|
 | Saaras v4 | Turns the spoken promise into text |
 | Document AI (Extract) | Reads the policy and says where each detail is |
+| Document AI (Parse) | Reads every page in full, to check the evidence |
 | Sarvam 105B | Labels each promise; translated the app's wording |
 | Sarvam Translate | Puts the policy's own lines into the user's language |
 | Bulbul v3 | Reads the result aloud |
@@ -45,12 +47,19 @@ npm test
 
 To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 
+## Key and usage limits
+
+- `SARVAM_API_KEY` is read only in `lib/sarvam.js`, on the server. The browser never receives it.
+- Uploads: 8 files, 25 pages, 4 MB, checked by their real content. Every route has its own size limit.
+- Usage: limits per visitor per minute and per day, plus a daily total for everyone (250 pages).
+- For those totals to hold across all server instances, connect a Redis store: Vercel project, Storage, Upstash for Redis. The app picks up `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself. Without it, each instance counts alone.
+- Requests from other websites' pages are refused.
+
 ## Limits
 
 - It checks 11 kinds of promise about life insurance. Anything else is reported as "not found", with a question to ask.
 - It has only been tested on a short, made-up sample policy, not yet on real ones.
 - Hindi wording was hand-corrected. The other nine Indian languages were translated by Sarvam 105B and still need a native speaker's check.
-- The per-visitor limit is basic. Set a spending limit before sharing a public link widely.
 - Voice and pages go to Sarvam AI for processing. The app itself stores nothing.
 - This is not legal or financial advice.
 

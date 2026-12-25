@@ -13,6 +13,8 @@
     "locales": "node --env-file-if-exists=.env scripts/make-locales.js"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
     "pdfkit": "^0.21.0"
   }
 }

@@ -1,26 +1,30 @@
 // POST pages to start reading; GET ?id= until it is done.
-import { json, route, UserError } from '../lib/http.js';
-import { extractResults, extractStatus, startExtract } from '../lib/sarvam.js';
+import { json, route, spend, UserError } from '../lib/http.js';
+import { extractResults, extractStatus, parsedPages, startExtract, startParse } from '../lib/sarvam.js';
 import { SCHEMA, toFacts } from '../lib/facts.js';
+import { checkUpload } from '../lib/upload.js';
+import { verify } from '../lib/verify.js';
 
-const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
+const PAGES_PER_DAY = 250; // across all visitors, about ₹1.50 a page
+const ended = (s) => ['completed', 'partially_completed', 'failed', 'rejected'].includes(s);
+const worked = (s) => s === 'completed' || s === 'partially_completed';
 
-export const POST = route('policy', 5, async (request) => {
-  const files = (await request.formData()).getAll('pages');
-  const size = files.reduce((n, f) => n + (f.size ?? 0), 0);
-  if (!files.length || files.length > 8 || size > 4.2e6 || files.some((f) => !EXT[f.type])) throw new UserError('files');
-  // Renamed so page references work, and so no personal file name is sent on.
-  const pages = files.map((f, i) => new File([f], `${i}.${EXT[f.type]}`, { type: f.type }));
-  return json({ id: await startExtract(pages, SCHEMA) });
+export const POST = route('policy', { minute: 3, day: 12, bytes: 4.3e6 }, async (body) => {
+  const { files, pages } = await checkUpload((await body.formData()).getAll('pages'));
+  await spend('pages:all', pages, PAGES_PER_DAY);
+  return json({ id: (await Promise.all([startExtract(files, SCHEMA), startParse(files)])).join('_') });
 });
 
-export const GET = route('policy-status', 60, async (request) => {
+export const GET = route('policy-status', { minute: 90 }, async (_, request) => {
   const id = new URL(request.url).searchParams.get('id') ?? '';
-  if (!/^[0-9a-f-]{36}$/.test(id)) throw new UserError('general');
-  const status = await extractStatus(id);
-  if (status === 'failed' || status === 'rejected') throw new UserError('read');
-  if (status !== 'completed' && status !== 'partially_completed') return json({ done: false });
-  const facts = toFacts(await extractResults(id));
+  if (!/^[0-9a-f-]{36}_[0-9a-f-]{36}$/.test(id)) throw new UserError('general');
+  const [extract, parse] = id.split('_');
+  const [a, b] = await Promise.all([extractStatus(extract), extractStatus(parse)]);
+  if (!ended(a) || !ended(b)) return json({ done: false });
+  // Without the page text nothing can be checked, so ask for better pages instead of guessing.
+  if (!worked(a) || !worked(b)) throw new UserError('read');
+  const [result, pages] = await Promise.all([extractResults(extract), parsedPages(parse)]);
+  const facts = verify(toFacts(result), pages);
   if (!Object.keys(facts).length) throw new UserError('read');
   return json({ done: true, facts });
 });

@@ -9,11 +9,11 @@ const digits = (s) => (s.normalize('NFKC').replace(/\p{Nd}/gu, (d) => {
   return String(d.codePointAt(0) - zero);
 }).match(/\d+/g) ?? []).sort().join();
 
-export const POST = route('translate', 10, async (request) => {
-  const { texts, lang } = await request.json();
-  if (!Array.isArray(texts) || texts.length > 12 || !LANGS.includes(lang)) throw new UserError('general');
+export const POST = route('translate', { minute: 6, day: 40, total: 200, bytes: 20_000 }, async (body) => {
+  const { texts, lang } = await body.json();
+  if (!Array.isArray(texts) || texts.length > 4 || !LANGS.includes(lang)) throw new UserError('general');
   const out = await Promise.all(texts.map(async (t) => {
-    const s = String(t).slice(0, 900);
+    const s = String(t).slice(0, 700);
     try {
       const r = await translate(s, lang);
       return digits(r) === digits(s) ? r : null; // a changed number is worse than no translation

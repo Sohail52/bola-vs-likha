@@ -76,6 +76,13 @@ test('every language has every line, with its placeholders', () => {
   const en = read('en-IN'), marks = (s) => (s.match(/\{\w+\}/g) ?? []).sort().join();
   for (const l of LANGS) { const d = read(l); for (const k in en) { assert.ok(d[k], `${l} ${k}`); assert.equal(marks(d[k]), marks(en[k]), `${l} ${k}`); } }
 });
+test('no translation changes a number', () => {
+  const read = (l) => JSON.parse(readFileSync(new URL(`../public/locales/${l}.json`, import.meta.url)));
+  const zero = [0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66];
+  const nums = (s) => (s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0), z = zero.find((x) => c >= x && c < x + 10); return z ? c - z : d; }).replace(/,/g, '').match(/\d+/g) ?? []).sort().join();
+  const en = read('en-IN');
+  for (const l of LANGS) { const d = read(l); for (const k in en) assert.equal(nums(d[k]), nums(en[k]), `${l} ${k}: ${d[k]}`); }
+});
 test('every message the engine can send exists in English', () => {
   const en = JSON.parse(readFileSync(new URL('../public/locales/en-IN.json', import.meta.url)));
   const src = readFileSync(new URL('../lib/compare.js', import.meta.url), 'utf8');

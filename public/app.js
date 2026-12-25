@@ -194,7 +194,7 @@ function drawResult() {
 async function explainClauses() {
   const lang = state.lang, result = state.result;
   if (lang === 'en-IN' || state.meanings[lang]) return;
-  const texts = [...new Set([...result.checks, ...result.gaps].flatMap((c) => c.evidence).filter(isClause).map((e) => e.value))].slice(0, 12);
+  const texts = [...new Set([...result.checks, ...result.gaps].flatMap((c) => c.evidence).filter(isClause).map((e) => e.value))].slice(0, 4);
   if (!texts.length) return;
   try {
     const r = await call('translate', { texts, lang });
@@ -213,7 +213,7 @@ async function listen() {
   $('listen').textContent = t('ui.preparing');
   try {
     const bad = r.checks.filter((c) => c.verdict === 'mismatch').map((c) => say(c.say));
-    const text = [headline(), ...new Set(bad), ...(r.questions.length ? [t('sum.see_questions')] : [])].join(' ').slice(0, 1500);
+    const text = [headline(), ...new Set(bad), ...(r.questions.length ? [t('sum.see_questions')] : [])].join(' ').slice(0, 900);
     const lang = state.lang, { audio } = await call('speak', { text, lang });
     if (lang === state.lang && state.result === r) {
       state.audio = new Audio(`data:audio/mpeg;base64,${audio}`);
