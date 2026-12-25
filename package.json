@@ -1,0 +1,18 @@
+{
+  "name": "bola-vs-likha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks what an insurance agent said against what the policy paper says, in your language.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "locales": "node --env-file-if-exists=.env scripts/make-locales.js"
+  },
+  "dependencies": {
+    "pdfkit": "^0.21.0"
+  }
+}
