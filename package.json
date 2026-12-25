@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env scripts/dev-server.js",
     "test": "node --test",
     "locales": "node --env-file-if-exists=.env scripts/make-locales.js"
   },

@@ -1,10 +1,10 @@
-// Local server. On Vercel, public/ and api/ are served directly.
+// Local server only. It must not be named server.js in the root: Vercel would run it as the whole site.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { Readable } from 'node:stream';
 
-const ROOT = join(import.meta.dirname, 'public');
+const ROOT = join(import.meta.dirname, '../public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const API = new Set(['transcribe', 'policy', 'compare', 'translate', 'speak', 'report']);
 
@@ -12,7 +12,7 @@ createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const name = url.pathname.match(/^\/api\/(\w+)$/)?.[1];
   if (name && API.has(name)) {
-    const handler = (await import(`./api/${name}.js`))[req.method];
+    const handler = (await import(`../api/${name}.js`))[req.method];
     if (!handler) return res.writeHead(405).end();
     const hasBody = req.method !== 'GET';
     const r = await handler(new Request(url, { method: req.method, headers: req.headers, ...(hasBody ? { body: Readable.toWeb(req), duplex: 'half' } : {}) }));
