@@ -31,7 +31,7 @@
       </button>
       <p class="status" id="mic-status" role="status"></p>
       <label class="field" for="statement" data-t="ui.statement_label"></label>
-      <textarea id="statement" rows="4" maxlength="1500"></textarea>
+      <textarea id="statement" rows="3" maxlength="1500"></textarea>
     </div>
 
     <div class="step">
@@ -39,7 +39,11 @@
       <p class="help" data-t="ui.step2_help"></p>
       <ul id="pages"></ul>
       <input type="file" id="files" accept="image/*,application/pdf" multiple class="sr">
-      <label for="files" class="btn ghost" data-t="ui.add_photos"></label>
+      <input type="file" id="camera" accept="image/*" capture="environment" class="sr">
+      <div class="add">
+        <label for="camera" class="btn ghost cam" data-t="ui.take_photo"></label>
+        <label for="files" class="btn ghost" data-t="ui.add_photos"></label>
+      </div>
     </div>
 
     <button type="button" class="btn main" id="go" data-t="ui.check"></button>
@@ -57,12 +61,9 @@
     </div>
     <p class="error" id="error2" role="alert"></p>
     <div id="checks"></div>
-    <h2 data-t="ui.questions"></h2>
-    <ol id="questions"></ol>
-    <h2 data-t="ui.gaps"></h2>
-    <ul id="gaps" class="plain"></ul>
-    <h2 data-t="ui.terms"></h2>
-    <ul id="terms" class="plain"></ul>
+    <details class="more" open><summary data-t="ui.questions"></summary><ol id="questions"></ol></details>
+    <details class="more" data-wide><summary data-t="ui.gaps"></summary><ul id="gaps" class="plain"></ul></details>
+    <details class="more" data-wide><summary data-t="ui.terms"></summary><ul id="terms" class="plain"></ul></details>
     <p class="small" data-t="ui.disclaimer"></p>
     <button type="button" class="btn ghost" id="again" data-t="ui.again"></button>
   </section>

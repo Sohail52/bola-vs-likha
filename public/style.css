@@ -25,11 +25,11 @@ button,.btn{font:inherit;cursor:pointer}
 .btn.main{background:var(--ink);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}
 #go{width:100%;font-size:1.15rem;min-height:3.5rem}
 button:disabled{opacity:.55;cursor:default}
-:is(button,select,textarea):focus-visible,.sr:focus-visible+label{outline:3px solid #2f6fed;outline-offset:2px}
+:is(button,select,textarea,a):focus-visible,.sr:focus-visible~.add label,summary:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .link{background:none;border:0;padding:.5rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;font-weight:600;text-align:left}
-.mic{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:4.5rem;border:0;border-radius:1.1rem 1.1rem 0 1.1rem;background:var(--said);color:var(--ink);font-size:1.25rem;font-weight:700}
+.mic{margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:4.5rem;border:0;border-radius:1.1rem 1.1rem 0 1.1rem;background:var(--said);color:var(--ink);font-size:1.25rem;font-weight:700}
 .mic[aria-pressed=true]{background:var(--bad);color:#fff}
-.status{color:var(--muted);margin:.5rem 0;min-height:1.6em}
+.status{color:var(--muted);margin:.5rem 0;}.status:empty{display:none}
 .error{color:var(--bad);font-weight:600;margin:.5rem 0}.error:empty{display:none}
 .field{display:block;font-weight:600;margin-bottom:.35rem}
 textarea{width:100%;font:inherit;color:inherit;padding:.7rem;border:1.5px solid #8b96ad;border-radius:.5rem;resize:vertical}
@@ -53,6 +53,41 @@ textarea{width:100%;font:inherit;color:inherit;padding:.7rem;border:1.5px solid 
 .clause{margin:.8rem 0 0;padding-top:.6rem;border-top:1px solid var(--rule);font-size:.95rem}
 .clause canvas{display:block;max-width:100%;border:1px solid var(--rule);margin-top:.5rem}
 .ref,.meaning{color:var(--muted)}
+.add{display:flex;flex-wrap:wrap;gap:.6rem}
+.cam{display:none}
+@media(pointer:coarse){.cam{display:inline-flex;background:var(--ink);color:#fff}}
+summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:.55rem;height:.55rem;border:solid;border-width:0 2.5px 2.5px 0;rotate:45deg;margin:-.3rem .3rem 0 0;transition:rotate .2s}
+[open]>summary::after{rotate:225deg;margin-top:.3rem}
+.proof{margin-top:.5rem;border-top:1px solid var(--rule)}
+.proof .clause:first-of-type{margin-top:0;border-top:0;padding-top:0}
+.more{background:var(--paper);border-radius:.8rem;padding:.3rem 1.1rem;margin:.8rem 0}
+.more summary{font:700 1.2rem/1.45 Anek,Noto,sans-serif;min-height:3.2rem}
+.more[open]{padding-bottom:.7rem}
+@view-transition{navigation:auto}
 ol,ul.plain{padding-left:1.4rem;margin:0}
 ol li,ul.plain li{margin-bottom:.6rem;padding-left:.2rem}
-@media(max-width:34rem){.pair{grid-template-columns:1fr}.said{margin-right:18%}.written{margin:-.4rem 0 0 6%;padding-top:1.1rem}.b-name{display:none}}
+@media(max-width:34rem){.pair{grid-template-columns:1fr}.said{margin-right:18%}.written{margin:-.4rem 0 0 6%;padding-top:1.1rem}.b-name{display:none}
+  body{font-size:1rem;line-height:1.5}
+  .bar{padding:.4rem 1rem}
+  main{padding:.7rem .8rem 1.5rem}
+  h1{font-size:1.4rem;margin:.2rem 0}
+  .link{padding:.45rem 0;font-size:1rem}
+  .step{padding:.8rem .9rem .9rem;margin:.5rem 0 .7rem}
+  h2{font-size:1.1rem;line-height:1.35;margin-bottom:.1rem}
+  .help{font-size:.9rem;line-height:1.4;margin:.1rem 0 .6rem}
+  .mic{min-height:3.5rem;font-size:1.15rem;margin-bottom:.6rem}
+  .field{font-size:.9rem;font-weight:500;line-height:1.35}
+  textarea{padding:.5rem .6rem}
+  .add .btn{flex:1 1 8rem;padding:.4rem .6rem;line-height:1.3}
+  #pages{gap:.5rem}#pages li{width:4.6rem;font-size:.8rem;overflow-wrap:anywhere}
+  #pages img,#pages .pdf{width:4.6rem;height:5.2rem}#pages button{min-height:2.75rem;padding:0}
+  .small{margin-top:.8rem;font-size:.85rem;line-height:1.4}
+  .summary{font-size:1.05rem;margin-bottom:.7rem}
+  .actions{margin-bottom:1rem;gap:.5rem}.actions .btn{flex:1 1 8rem;padding:.4rem .6rem;line-height:1.3}
+  .check{margin-bottom:1.2rem}.verdict{margin-bottom:.2rem;font-size:1.05rem}
+  .said{margin-right:8%;padding:.5rem .8rem .8rem}.written{margin:-.5rem 0 0 4%;padding:.8rem .9rem .3rem 1rem}
+  .more{padding-inline:.9rem}.more summary{font-size:1.1rem}
+  #again{width:100%;margin-top:.8rem}
+}

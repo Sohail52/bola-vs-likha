@@ -2,7 +2,7 @@ import { NAMES, startLang } from './lang.js';
 
 const $ = (id) => document.getElementById(id);
 const MAX_BYTES = 4e6;
-const state = { lang: 'hi-IN', words: {}, pages: [], result: null, statement: '', isPdf: false, meanings: {}, recorder: null, audio: null };
+const state = { lang: 'hi-IN', words: {}, pages: [], result: null, statement: '', isPdf: false, meanings: {}, open: {}, recorder: null, audio: null };
 
 const t = (key, params = {}) => (state.words[key] ?? '').replace(/\{(\w+)\}/g, (_, k) => params[k] ?? '');
 const say = (m) => t(m.key, m.params);
@@ -124,6 +124,8 @@ async function run() {
     state.statement = statement;
     state.isPdf = state.pages[0].pdf;
     state.meanings = {};
+    state.open = {};
+    for (const d of document.querySelectorAll('[data-wide]')) d.open = wide.matches;
     $('input').hidden = true;
     $('results').hidden = false;
     drawResult();
@@ -136,6 +138,7 @@ async function run() {
 }
 
 const place = (e) => (state.isPdf ? (e.page ? `${t('ui.page')} ${e.page}` : '') : Number.isInteger(e.file) ? `${t('ui.photo')} ${e.file + 1}` : '');
+const wide = matchMedia('(min-width: 34.01rem)');
 const quoted = (s) => `“${s}”`;
 // Short values such as "Yearly" are already explained by the verdict sentence.
 const isClause = (e) => typeof e.value === 'string' && e.value.length > 25;
@@ -148,6 +151,14 @@ function clause(e, withPhoto = true) {
   if (m) box.append(el('p', { className: 'meaning', textContent: `${t('ui.meaning')}: ${m}` }));
   if (withPhoto && !state.isPdf && e.region && state.pages[e.file]?.url) box.append(crop(e));
   return box;
+}
+/** The lines from the paper, folded on phones so the answers can be read quickly. The first one starts open. */
+function proof(c, i) {
+  if (!c.evidence.length) return null;
+  const d = el('details', { className: 'proof', open: state.open[i] ?? (wide.matches || i === 0) }, el('summary', { textContent: t('ui.see_line') }),
+    ...c.evidence.map((e, n) => clause(e, !c.evidence.slice(n + 1).some((x) => sameSpot(x, e)))));
+  d.ontoggle = () => { state.open[i] = d.open; };
+  return d;
 }
 /** Shows the line itself, cut from the user's own photo. */
 function crop(e) {
@@ -180,13 +191,13 @@ function drawResult() {
   const r = state.result;
   $('summary').textContent = headline();
   const order = { mismatch: 0, unclear: 1, not_found: 2, match: 3 };
-  $('checks').replaceChildren(...[...r.checks].sort((a, b) => order[a.verdict] - order[b.verdict]).map((c) =>
+  $('checks').replaceChildren(...[...r.checks].sort((a, b) => order[a.verdict] - order[b.verdict]).map((c, i) =>
     el('article', { className: `check ${c.verdict}` },
       el('p', { className: 'verdict', textContent: t(`ui.verdict.${c.verdict}`) }),
       el('div', { className: 'pair' },
         el('div', { className: 'said' }, el('span', { className: 'tag', textContent: t('ui.said') }), el('p', { textContent: quoted(c.quote) })),
         el('div', { className: 'written' }, el('span', { className: 'tag', textContent: t('ui.written') }),
-          el('p', { className: 'answer', textContent: say(c.say) }), ...c.evidence.map((e, i) => clause(e, !c.evidence.slice(i + 1).some((x) => sameSpot(x, e)))))))));
+          el('p', { className: 'answer', textContent: say(c.say) }), proof(c, i))))));
   $('questions').replaceChildren(...r.questions.map((q) => el('li', {}, say(q), q.key === 'ask.other' ? ` ${quoted(q.quote)}` : '')));
   $('gaps').replaceChildren(...(r.gaps.length ? r.gaps.map((g) => el('li', {}, say(g.say), ...g.evidence.map((e) => clause(e, false)))) : [el('li', { textContent: t('ui.no_gaps') })]));
   $('terms').replaceChildren(...r.terms.map((x) => el('li', {}, say(x.say), ' ', el('span', { className: 'ref', textContent: [...new Set(x.evidence.map(place).filter(Boolean))].join(', ') }))));
@@ -259,7 +270,7 @@ function again() {
 $('lang').append(...Object.entries(NAMES).map(([v, n]) => el('option', { value: v, textContent: n })));
 $('lang').onchange = (e) => setLang(e.target.value);
 $('mic').onclick = toggleMic;
-$('files').onchange = async (e) => { await addFiles([...e.target.files]); e.target.value = ''; };
+$('files').onchange = $('camera').onchange = async (e) => { await addFiles([...e.target.files]); e.target.value = ''; };
 $('go').onclick = run;
 $('listen').onclick = listen;
 $('download').onclick = download;
