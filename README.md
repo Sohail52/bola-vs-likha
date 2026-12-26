@@ -4,6 +4,8 @@
 
 Built for the Sarvam Year-End Hackathon, Save More Money track.
 
+**Live:** [bola-vs-likha.vercel.app](https://bola-vs-likha.vercel.app)
+
 ## What it does
 
 1. **Speak** what the agent promised, then check the words.
@@ -30,7 +32,7 @@ Languages: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
 | Saaras v4 | Turns the spoken promise into text |
 | Document AI (Extract) | Reads the policy and says where each detail is |
 | Document AI (Parse) | Reads every page in full, to check the evidence |
-| Sarvam 105B | Labels each promise; translated the app's wording |
+| Sarvam 105B, on Token Factory | Labels each promise; translated the app's wording |
 | Sarvam Translate | Puts the policy's own lines into the user's language |
 | Bulbul v3 | Reads the result aloud |
 
