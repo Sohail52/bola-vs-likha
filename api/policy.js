@@ -15,7 +15,7 @@ export const POST = route('policy', { minute: 3, day: 12, bytes: 4.3e6 }, async 
   return json({ id: (await Promise.all([startExtract(files, SCHEMA), startParse(files)])).join('_') });
 });
 
-export const GET = route('policy-status', { minute: 90 }, async (_, request) => {
+export const GET = route('policy-status', { minute: 90, shared: false }, async (_, request) => {
   const id = new URL(request.url).searchParams.get('id') ?? '';
   if (!/^[0-9a-f-]{36}_[0-9a-f-]{36}$/.test(id)) throw new UserError('general');
   const [extract, parse] = id.split('_');

@@ -54,7 +54,7 @@ To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 - `SARVAM_API_KEY` is read only in `lib/sarvam.js`, on the server. The browser never receives it.
 - Uploads: 8 files, 25 pages, 4 MB, checked by their real content. Every route has its own size limit.
 - Usage: limits per visitor per minute and per day, plus a daily total for everyone (250 pages).
-- For those totals to hold across all server instances, connect a Redis store: Vercel project, Storage, Upstash for Redis. The app picks up `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself. Without it, each instance counts alone.
+- Counts are kept in Postgres, so they hold across all server instances. Connect a [Neon](https://neon.com) database and set `DATABASE_URL`. The table is created by itself. It holds only counts and a one-way daily code per visitor: no voice, pages or addresses. Without it, each instance counts alone.
 - Requests from other websites' pages are refused.
 
 ## Limits
