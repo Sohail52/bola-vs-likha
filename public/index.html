@@ -20,47 +20,42 @@
 <label class="lang"><span class="sr" data-t="ui.language">Language</span><select id="lang"></select></label>
 <main>
   <div class="pitch">
-    <h1 data-t="land.title">The agent said one thing. What does the paper say?</h1>
-    <p data-t="land.sub">Say the promise, photograph the policy, and hear what does not match.</p>
+    <h1 data-t="land.title">The agent said it. Is it in the policy?</h1>
   </div>
   <figure id="demo" aria-label="Demo">
     <div class="stage">
       <div class="case on">
-        <blockquote><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b></i><p data-t="land.said1">Pay just once. It is like an FD.</p></blockquote>
+        <blockquote><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b></i><p data-t="land.said1">Pay just once.</p></blockquote>
         <div class="paper">
-          <div lang="en">
-            <p class="doc">Policy Schedule</p>
-            <dl>
-              <div><dt>Instalment Premium</dt><dd>₹50,000</dd></div>
-              <div><dt>Mode of Payment</dt><dd><mark>Yearly</mark></dd></div>
-              <div><dt>Premium Paying Term</dt><dd><mark>10 years</mark></dd></div>
-            </dl>
-          </div>
+          <i class="rows" aria-hidden="true"></i>
+          <p class="line" lang="en"><mark>Yearly, for 10 years</mark></p>
+          <i class="rows short" aria-hidden="true"></i>
+          <i class="scan" aria-hidden="true"></i>
           <p class="stamp" data-t="ui.verdict.mismatch">Does not match</p>
         </div>
       </div>
       <div class="case">
         <blockquote><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b></i><p data-t="land.said2">Take your money out any time.</p></blockquote>
         <div class="paper">
-          <div lang="en">
-            <p class="doc">7. Surrender</p>
-            <p class="line">The Policy shall acquire a Surrender Value <mark>only after premiums for at least one full Policy Year</mark> have been paid.</p>
-          </div>
+          <i class="rows" aria-hidden="true"></i>
+          <p class="line" lang="en"><mark>Only after one full year</mark></p>
+          <i class="rows short" aria-hidden="true"></i>
+          <i class="scan" aria-hidden="true"></i>
           <p class="stamp" data-t="ui.verdict.mismatch">Does not match</p>
         </div>
       </div>
       <div class="case">
         <blockquote><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b></i><p data-t="land.said3">The returns are guaranteed.</p></blockquote>
         <div class="paper">
-          <div lang="en">
-            <p class="doc">8. Bonuses</p>
-            <p class="line">Future bonuses are <mark>not guaranteed</mark> and depend on the experience of the Company.</p>
-          </div>
+          <i class="rows" aria-hidden="true"></i>
+          <p class="line" lang="en"><mark>Not guaranteed</mark></p>
+          <i class="rows short" aria-hidden="true"></i>
+          <i class="scan" aria-hidden="true"></i>
           <p class="stamp" data-t="ui.verdict.mismatch">Does not match</p>
         </div>
       </div>
     </div>
-    <figcaption><span data-t="land.example">Example from a made-up policy</span><span class="dots" id="dots"></span></figcaption>
+    <figcaption><span data-t="land.example">Example</span><span class="dots" id="dots"></span></figcaption>
   </figure>
   <div class="go">
     <a class="btn" href="/check" data-t="land.cta">Check my policy</a>

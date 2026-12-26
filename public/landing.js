@@ -15,10 +15,8 @@ async function setLang(lang, save = true) {
 /* Some languages need more words. Shrink the big text a little until the page fits the window. */
 function fit() {
   const root = document.documentElement, over = () => root.scrollHeight > innerHeight + 1;
-  root.classList.remove('tight');
   root.style.setProperty('--k', 1);
   for (let k = 0.94; over() && k > 0.76; k -= 0.06) root.style.setProperty('--k', k);
-  root.classList.toggle('tight', over());
 }
 addEventListener('resize', fit);
 document.fonts.addEventListener('loadingdone', fit);

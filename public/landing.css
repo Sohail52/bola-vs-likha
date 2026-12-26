@@ -18,12 +18,11 @@ header{position:absolute;top:1.3rem;left:var(--side)}
 .b-name{margin-left:.75rem}
 select{font:inherit;font-size:1rem;color:inherit;background:var(--paper);border:0;border-radius:.5rem;min-height:2.75rem;padding:.3rem .6rem}
 
-main{display:grid;grid-template:"pitch demo" 1fr "go demo" 1fr/minmax(0,11fr) minmax(0,9fr);min-height:100svh}
+main{display:grid;grid-template:"pitch demo" 1fr "go demo" 1fr/minmax(0,11fr) minmax(0,9fr);min-height:100svh;overflow:clip}
 .pitch{grid-area:pitch;align-self:end;padding:5.2rem var(--side) 0;max-width:60rem}
 h1{font-size:calc(var(--k)*clamp(2.1rem,5.2*var(--u),5.6rem));line-height:1.22;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word}
 :lang(en) h1{line-height:1.02}
 :is(:lang(ta),:lang(ml),:lang(te),:lang(kn)) h1{font-size:calc(var(--k)*clamp(1.7rem,4*var(--u),4.2rem))}
-.pitch p{margin-top:1.1rem;font-size:clamp(1.0625rem,1.35*var(--u),1.5rem);max-width:30em}
 .go{grid-area:go;display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:.6rem 1.6rem;padding:1.8rem var(--side) 1.5rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.5rem 1.8rem;background:var(--ink);color:#fff;font-weight:650;font-size:1.15rem;text-align:center;text-decoration:none;border-radius:1rem 1rem 0 1rem;transition:background .15s}
 .btn:hover{background:#2d3963}
@@ -33,70 +32,69 @@ figure{grid-area:demo;background:var(--desk);display:flex;flex-direction:column;
 .stage{display:grid;cursor:pointer;margin-left:calc(-1*var(--side))}
 .case{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;position:relative}
 .case.on{visibility:visible;opacity:1}
-blockquote{display:flex;align-items:center;gap:.8rem;background:var(--ink);color:#fff;border-radius:1.3rem 1.3rem 0 1.3rem;padding:.85rem 1.4rem .7rem;font-size:clamp(1.15rem,1.75*var(--u),2rem);line-height:1.28;width:fit-content;max-width:88%;z-index:1}
+blockquote{text-wrap:balance;display:flex;align-items:center;gap:.8rem;background:var(--ink);color:#fff;border-radius:1.3rem 1.3rem 0 1.3rem;padding:.85rem 1.4rem .7rem;font-size:clamp(1.15rem,1.75*var(--u),2rem);line-height:1.28;width:fit-content;max-width:88%;z-index:1}
 .wave{display:flex;gap:3px;align-items:center;height:1.4em;flex:none;margin-top:-.15em}
 .wave b{width:4px;height:100%;border-radius:2px;background:var(--said);scale:1 .3}
-.paper{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;background:var(--paper);margin:-1rem 0 0 var(--side);padding:2.1rem clamp(1.1rem,2*var(--u),2.4rem) 1rem;box-shadow:0 1.2rem 2.4rem -1.2rem rgb(28 36 64/.35);min-height:clamp(12rem,22*var(--u),24rem)}
-.doc{font-weight:650;padding-bottom:.45rem;border-bottom:2px solid var(--ink)}
-dl div{display:flex;justify-content:space-between;gap:1rem;padding:clamp(.4rem,.8*var(--u),1rem) 0;border-bottom:1px solid var(--rule)}
-dl div:last-child{border:0}
-dl,.line{font-size:clamp(1rem,1.25*var(--u),1.35rem)}
-dt{color:var(--soft)}dd{font-weight:650;text-align:right}
-.line{padding-top:.8rem;line-height:1.55}
-mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 60%/100% 82%;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.stamp{align-self:flex-end;color:var(--bad);border:3px solid;border-radius:.35rem;padding:.15rem .7rem 0;font-size:clamp(1.05rem,1.5*var(--u),1.6rem);line-height:1.5;rotate:-4deg;background:rgb(255 255 255/.85)}
+.paper{flex:1;position:relative;overflow:clip;overflow-clip-margin:2.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--paper);margin:-1rem 0 0 var(--side);padding:2.6rem clamp(1.2rem,2.4*var(--u),3rem) 1.3rem;box-shadow:0 1.2rem 2.4rem -1.2rem rgb(28 36 64/.35);min-height:clamp(15rem,30*var(--u),30rem)}
+/* Quiet bars stand in for the small print, so only the line that matters is read. */
+.rows{height:2.9rem;background:repeating-linear-gradient(#e6ebf3 0 .5rem,transparent 0 1.2rem)}
+.rows.short{width:62%;height:1.7rem}
+.line{font:700 clamp(1.5rem,2.9*var(--u),3.2rem)/1.3 Anek,Noto,sans-serif;margin:1.1rem 0 1.2rem}
+mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 55%/100% 86%;padding:0 .18em;margin-left:-.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.scan{position:absolute;inset:0 0 auto;height:3.5rem;background:linear-gradient(transparent,rgb(246 183 60/.42));border-bottom:2px solid var(--said);opacity:0}
+.stamp{align-self:flex-end;margin-top:.4rem;color:var(--bad);border:3px solid;border-radius:.35rem;padding:.15rem .7rem 0;font-size:clamp(1.05rem,1.5*var(--u),1.6rem);line-height:1.5;rotate:-4deg;background:rgb(255 255 255/.85)}
 figcaption{display:flex;justify-content:space-between;align-items:center;margin:.4rem 0 0;font-size:.95rem;color:var(--soft);padding-left:clamp(1.1rem,2*var(--u),2.4rem);line-height:1.35}
 .dots{display:flex;margin-right:-.6rem}
 .dots button{width:2.75rem;height:2.75rem;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 .dots button::before{content:"";width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--ink);transition:.2s}
 .dots button[aria-pressed=true]::before{background:var(--ink);width:1.7rem;border-radius:1rem}
 
+/* Said, then the page is read, then the line is marked, then the stamp lands. */
 @media(prefers-reduced-motion:no-preference){
-  .on blockquote{animation:speak .45s cubic-bezier(.2,.9,.3,1.15) backwards}
-  .on .wave b{animation:wave .5s ease-in-out 4 alternate}
+  .on blockquote{animation:speak .5s cubic-bezier(.2,.9,.3,1.15) backwards}
+  .on .wave b{animation:wave .45s ease-in-out 4 alternate}
   .on .wave b:nth-child(2){animation-delay:.12s}.on .wave b:nth-child(3){animation-delay:.28s}.on .wave b:nth-child(4){animation-delay:.05s}
-  .on mark{animation:stroke .6s cubic-bezier(.3,.7,.3,1) 1.5s backwards}
-  .on div+div+div mark{animation-delay:2s}
-  .on .stamp{animation:stamp .28s cubic-bezier(.3,0,.2,1) 2.7s backwards}
+  .on .paper{animation:sheet .6s cubic-bezier(.2,.8,.2,1) .15s backwards,thud .22s ease-out 2.75s}
+  .on .scan{animation:scan 1.15s cubic-bezier(.45,0,.4,1) .85s}
+  .on mark{animation:stroke .55s cubic-bezier(.3,.7,.3,1) 1.75s backwards}
+  .on .stamp{animation:stamp .26s cubic-bezier(.5,0,.9,.6) 2.5s backwards}
 }
-@keyframes speak{from{opacity:0;translate:-1.2rem .4rem}}
-@keyframes wave{to{scale:1 1}}
-@keyframes stroke{from{background-size:0 82%}}
-@keyframes stamp{from{opacity:0;scale:1.7;rotate:-12deg}}
+@keyframes speak{from{opacity:0;transform:translateY(.8rem) scale(.94)}}
+@keyframes wave{to{transform:scaleY(3.2)}}
+@keyframes sheet{from{opacity:0;transform:translateY(2rem) rotate(1.2deg)}}
+@keyframes thud{40%{transform:translateY(4px) rotate(-.35deg)}}
+@keyframes scan{0%{opacity:0;transform:translateY(-3.5rem)}15%,75%{opacity:1}100%{opacity:0;transform:translateY(clamp(9rem,20*var(--u),20rem))}}
+@keyframes stroke{from{background-size:0 86%}}
+@keyframes stamp{from{opacity:0;transform:scale(1.5) rotate(-8deg)}}
 
 /* Phones and upright tablets: promise, proof, then the button where the thumb is. */
 @media(max-width:56rem) and (orientation:portrait),(max-width:44rem){
-  :root{--u:min(1.9vw,1.05svh);--side:clamp(1rem,5vw,4rem)}
+  :root{--u:min(1.9vw,1.05svh);--side:clamp(1.1rem,5.5vw,4rem)}
   main{grid-template:"pitch" auto "demo" 1fr "go" auto/minmax(0,1fr)}
-  .pitch{padding:4.7rem var(--side) 1.1rem;max-width:none}
-  h1{font-size:calc(var(--k)*clamp(1.55rem,min(8.2vw,4.7svh),4.4rem))}
-  :is(:lang(ta),:lang(ml),:lang(te),:lang(kn)) h1{font-size:calc(var(--k)*clamp(1.35rem,min(6.3vw,3.5svh),3.4rem))}
-  .pitch p{margin-top:.5rem;font-size:max(.9rem,var(--k)*clamp(1rem,2.1svh,1.5rem));line-height:1.42}
-  figure{padding:1.2rem var(--side) 0}
+  .pitch{padding:5rem var(--side) 1.4rem;max-width:none;text-align:center}
+  h1{font-size:calc(var(--k)*clamp(1.6rem,min(8.6vw,5svh),4.4rem))}
+  :is(:lang(ta),:lang(ml),:lang(te),:lang(kn)) h1{font-size:calc(var(--k)*clamp(1.4rem,min(7vw,4svh),3.6rem))}
+  figure{padding:1.3rem var(--side) 0}
   .stage{margin:0}
-  .paper{margin-left:clamp(.6rem,3vw,2rem);padding:1.7rem 1rem .8rem;min-height:0}
-  blockquote{font-size:calc(var(--k)*clamp(1.05rem,2.6svh,1.8rem));max-width:96%;padding:.6rem 1.1rem .45rem}
-  figcaption{margin:0;padding-left:clamp(.6rem,3vw,2rem);font-size:.875rem}
-  .go{background:var(--desk);padding:.2rem var(--side) max(.8rem,env(safe-area-inset-bottom));flex-flow:column;align-items:stretch;gap:0;text-align:center}
-  .text{padding:.65rem 0 .3rem}
+  .paper{margin-left:0;padding:2.2rem 1.3rem 1rem;min-height:min(34svh,26rem)}
+  blockquote{align-self:center;border-radius:1.3rem;max-width:94%;padding:.6rem 1.2rem .45rem;font-size:calc(var(--k)*clamp(1.1rem,2.7svh,1.8rem))}
+  .rows{margin-inline:auto;width:100%}.rows.short{width:62%}
+  .line{font-size:clamp(1.45rem,min(7.4vw,4.4svh),3rem);text-align:center;margin:.9rem 0 1rem}
+  mark{margin:0}
+  .stamp{align-self:center;margin-top:.8rem}
+  figcaption{margin:0;padding:0;font-size:.875rem;justify-content:center;gap:.4rem}
+  .dots{margin:0}
+  .go{background:var(--desk);padding:.3rem var(--side) max(1rem,env(safe-area-inset-bottom));flex-flow:column;align-items:stretch;gap:0;text-align:center}
+  .text{padding:.65rem 0 .2rem}
 }
 @media(max-width:26rem){.b-name{display:none}}
-@media(max-width:44rem) and (max-height:41rem){
+@media(max-width:44rem) and (max-height:43rem){
   header{top:.8rem}.lang{top:.55rem}
-  .pitch{padding-top:3.7rem;padding-bottom:.7rem}
-  figure{padding-top:.7rem}
-  .paper{padding:1.4rem .9rem .6rem;gap:.2rem}
-  .doc{padding-bottom:.2rem}.line{padding-top:.4rem;line-height:1.4}
-  dl div{padding:.2rem 0}
-  .btn{min-height:3rem;font-size:1.05rem;padding-block:.3rem}
-  .text{padding:.4rem 0 .1rem}
-}
-/* Set by landing.js when long words still do not fit a short phone: the paper already shows this. */
-.tight .pitch p{display:none}
-@media(max-width:44rem){
-  .tight figure{padding-top:.5rem}
-  .tight :is(.btn,.text){font-size:.95rem;line-height:1.3}
-  .tight .btn{min-height:2.9rem;padding-inline:.6rem}
-  .tight figcaption{font-size:.8rem;line-height:1.25}
-  .tight .paper{padding-top:1.3rem}
+  .pitch{padding-top:4rem;padding-bottom:.8rem}
+  figure{padding-top:.8rem}
+  .paper{padding-top:1.7rem;padding-bottom:.6rem;min-height:0}
+  .rows{height:1.7rem}.line{margin:.6rem 0 .7rem}
+  .rows.short{height:.5rem}
+  .btn{min-height:3rem;font-size:1.05rem;line-height:1.3;padding:.3rem .6rem}
+  .text{padding:.4rem 0 .1rem;font-size:1rem;line-height:1.35}
 }

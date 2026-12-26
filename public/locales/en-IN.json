@@ -133,13 +133,12 @@
  "say.withdraw_anytime.never": "The paper says you get no money back if you stop this policy early.",
  "say.payout_amount.match": "The paper also says {amount} will be paid. Check the date and conditions in this line.",
  "say.payout_amount.mismatch": "The paper says {amount} will be paid. Check the date and conditions in this line.",
- "land.title": "The agent said one thing. What does the paper say?",
- "land.sub": "Say the promise, photograph the policy, and hear what does not match.",
+ "land.title": "The agent said it. Is it in the policy?",
  "land.cta": "Check my policy",
- "land.said1": "Pay just once. It is like an FD.",
+ "land.said1": "Pay just once.",
  "land.said2": "Take your money out any time.",
  "land.said3": "The returns are guaranteed.",
- "land.example": "Example from a made-up policy",
+ "land.example": "Example",
  "ui.take_photo": "Take a photo",
  "ui.see_line": "See the line in the paper"
 }
