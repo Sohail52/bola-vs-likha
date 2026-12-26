@@ -81,3 +81,27 @@ test('an exception right after the cited line stops a firm verdict (real LIC wor
   assert.equal(said('However, in the following cases an amount shall be refunded as under.'), 'unclear');
   assert.equal(said('5. Policy Loan: No loan will be available under this policy.'), 'mismatch');
 });
+
+// Boxes as Document AI returned them for the sample policy, where "10" was boxed on the "20 years" row.
+const schedule = '<table><tr><td>Policy Number</td><td>SPECIMEN-000123</td></tr><tr><td>Plan Name</td><td>Suraksha Dhan Endowment Plan</td></tr><tr><td>Policy Term</td><td>20 years</td></tr><tr><td>Premium Paying Term</td><td>10 years</td></tr><tr><td>Mode of Premium Payment</td><td>Yearly</td></tr><tr><td>Instalment Premium (excl. taxes)</td><td>Rs. 50,000</td></tr><tr><td>Basic Sum Assured</td><td>Rs. 5,00,000</td></tr><tr><td>Date of Commencement</td><td>01/12/2026</td></tr><tr><td>Date of Maturity</td><td>01/12/2046</td></tr></table>';
+const schedulePage = [{ file: 0, page: 1, blocks: [{ text: schedule, region: [0.0998, 0.1574, 0.8757, 0.3676] }] }];
+const boxed = (value, ...region) => ({ ...fact(value), region });
+
+test('a number boxed on the wrong table row is moved to its own row', () => {
+  const f = verify({
+    paying_term: boxed(10, 0.4382, 0.2202, 0.4774, 0.2303), policy_term: boxed(20, 0.4167, 0.2197, 0.4774, 0.2303),
+    premium_frequency: boxed('Yearly', 0.4183, 0.2603, 0.4635, 0.2714), premium_amount: boxed('Rs. 50,000', 0.4198, 0.2803, 0.4958, 0.2909),
+    maturity_date: boxed('01/12/2046', 0.4221, 0.3432, 0.5019, 0.3537),
+  }, schedulePage);
+  const [x0, y0, , y1] = f.paying_term.region;
+  assert.ok(Math.abs((y0 + y1) / 2 - 0.245) < 0.003, `middle at ${(y0 + y1) / 2}`);
+  assert.equal(x0, 0.4183);
+  assert.deepEqual(f.policy_term.region, [0.4167, 0.2197, 0.4774, 0.2303]);
+  assert.deepEqual(f.premium_frequency.region, [0.4183, 0.2603, 0.4635, 0.2714]);
+});
+
+test('without enough other details to place the rows, the box is left alone', () => {
+  const box = [0.4382, 0.2202, 0.4774, 0.2303];
+  const f = verify({ paying_term: boxed(10, ...box), premium_frequency: boxed('Yearly', 0.4183, 0.2603, 0.4635, 0.2714) }, schedulePage);
+  assert.deepEqual(f.paying_term.region, box);
+});
