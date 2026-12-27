@@ -68,6 +68,41 @@ summary::after{content:"";flex:none;width:.55rem;height:.55rem;border:solid;bord
 @view-transition{navigation:auto}
 ol,ul.plain{padding-left:1.4rem;margin:0}
 ol li,ul.plain li{margin-bottom:.6rem;padding-left:.2rem}
+/* While we work: the spoken word and the paper read it together. */
+#loading{display:grid;justify-items:center;align-content:center;text-align:center;min-height:calc(100svh - 9rem);outline:0}
+#loading h1{margin:.4rem 0 .9rem;max-width:20em}
+#loading .help{margin:0 0 1.4rem;max-width:28em}
+.pals{width:min(19rem,78vw);overflow:visible}
+.pals *{transform-box:fill-box;transform-origin:center}
+.pals .ground{fill:#cdd6e4}
+.pals .bubble{fill:var(--said)}.pals .sheet{fill:#fff;stroke:var(--ink);stroke-width:3}.pals .fold{fill:var(--rule);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.pals .eyes{fill:var(--ink)}.pals .mouth{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.pals .cheeks{fill:#f7b9a8}
+.pals .rows{stroke:var(--rule);stroke-width:5;stroke-linecap:round}.pals .found{stroke:var(--said);stroke-width:7;stroke-linecap:round;fill:none;opacity:0}
+.pals .lens{fill:rgb(246 183 60/.28);stroke:var(--ink);stroke-width:4;stroke-linecap:round;opacity:0}
+[data-stage=reading] .lens,[data-stage=comparing] .found{opacity:1}
+.stages{list-style:none;display:flex;gap:.5rem;padding:0;margin:0 0 1rem}
+.stages li{width:3.2rem;height:.5rem;margin:0;padding:0;border-radius:1rem;background:var(--rule);overflow:hidden}
+.stages .done{background:var(--ink)}
+.stages .now::before{content:"";display:block;width:55%;height:100%;border-radius:1rem;background:var(--said)}
+@media(prefers-reduced-motion:no-preference){
+  .said-pal{animation:hop 1.3s ease-in-out infinite}
+  .paper-pal{animation:sway 2.6s ease-in-out infinite;transform-origin:50% 100%}
+  .pals .eyes{animation:blink 3.6s infinite}
+  [data-stage=sending] .paper-pal{animation:hop 1.3s ease-in-out .3s infinite}
+  [data-stage=reading] .paper-pal .eyes{animation:look 2.4s ease-in-out infinite}
+  [data-stage=reading] .lens{animation:search 2.4s ease-in-out infinite}
+  [data-stage=comparing] .paper-pal{animation:hop 1.3s ease-in-out .65s infinite}
+  [data-stage=comparing] .found{stroke-dasharray:62;animation:draw 1.3s ease-out infinite alternate}
+  .stages .now::before{animation:slide 1.4s ease-in-out infinite alternate}
+}
+@keyframes hop{0%,55%,100%{transform:none}25%{transform:translateY(-11px) rotate(-2deg)}62%{transform:scale(1.04,.95)}}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+@keyframes blink{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes look{0%,100%{transform:translate(-4px,2px)}50%{transform:translate(5px,3px)}}
+@keyframes search{0%,100%{transform:translate(-4px,-6px)}25%{transform:translate(38px,-4px)}50%{transform:translate(34px,10px)}75%{transform:translate(0,12px)}}
+@keyframes draw{from{stroke-dashoffset:62}}
+@keyframes slide{to{transform:translateX(82%)}}
+
 @media(max-width:34rem){.pair{grid-template-columns:1fr}.said{margin-right:18%}.written{margin:-.4rem 0 0 6%;padding-top:1.1rem}.b-name{display:none}
   body{font-size:1rem;line-height:1.5}
   .bar{padding:.4rem 1rem}

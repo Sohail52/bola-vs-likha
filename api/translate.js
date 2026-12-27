@@ -11,7 +11,7 @@ const digits = (s) => (s.normalize('NFKC').replace(/\p{Nd}/gu, (d) => {
 
 export const POST = route('translate', { minute: 6, day: 40, total: 200, bytes: 20_000 }, async (body) => {
   const { texts, lang } = await body.json();
-  if (!Array.isArray(texts) || texts.length > 4 || !LANGS.includes(lang)) throw new UserError('general');
+  if (!Array.isArray(texts) || texts.length > 8 || !LANGS.includes(lang)) throw new UserError('general');
   const out = await Promise.all(texts.map(async (t) => {
     const s = String(t).slice(0, 700);
     try {

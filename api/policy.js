@@ -3,7 +3,7 @@ import { json, route, spend, UserError } from '../lib/http.js';
 import { extractResults, extractStatus, parsedPages, startExtract, startParse } from '../lib/sarvam.js';
 import { SCHEMA, toFacts } from '../lib/facts.js';
 import { checkUpload } from '../lib/upload.js';
-import { verify } from '../lib/verify.js';
+import { blanks, verify } from '../lib/verify.js';
 
 const PAGES_PER_DAY = 250; // across all visitors, about ₹1.50 a page
 const ended = (s) => ['completed', 'partially_completed', 'failed', 'rejected'].includes(s);
@@ -26,5 +26,5 @@ export const GET = route('policy-status', { minute: 90, shared: false }, async (
   const [result, pages] = await Promise.all([extractResults(extract), parsedPages(parse)]);
   const facts = verify(toFacts(result), pages);
   if (!Object.keys(facts).length) throw new UserError('read');
-  return json({ done: true, facts });
+  return json({ done: true, facts, blanks: blanks(facts, pages) });
 });

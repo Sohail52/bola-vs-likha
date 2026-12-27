@@ -20,6 +20,8 @@ Languages: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
 ## How it avoids guessing
 
 - Sarvam 105B only labels what was said ("pay once", "guaranteed returns"). **Ordinary, tested code decides the verdict** in [`lib/compare.js`](lib/compare.js).
+- Some promises need the policy's own clauses, such as "the income grows 5% every year". Sarvam 105B finds the likely lines, then each line is compared with the promise **by itself**, and a firm answer must come out the same twice. The numbers must agree, lines on another subject are dropped, and lines that disagree give "not clear". The model points at lines by number, so every quote is the policy's own text and page. See [`lib/clauses.js`](lib/clauses.js).
+- If the paper has a space for a detail but it is empty, as in a sample policy, the answer is "not clear", never a guess.
 - If the paper is silent, the answer is "not found". If the wording is vague or the photo was hard to read, it is "not clear".
 - **Every cited line is checked twice.** A second Document AI job reads the full text of each page. If a line is not on the page it points to, the reference is corrected, or the detail is marked unclear and cannot support a verdict. See [`lib/verify.js`](lib/verify.js).
 - A translated clause is dropped if any number in it changed. The original line is always shown.
@@ -32,7 +34,7 @@ Languages: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
 | Saaras v4 | Turns the spoken promise into text |
 | Document AI (Extract) | Reads the policy and says where each detail is |
 | Document AI (Parse) | Reads every page in full, to check the evidence |
-| Sarvam 105B, on Token Factory | Labels each promise; translated the app's wording |
+| Sarvam 105B, on Token Factory | Labels each promise, finds and compares policy clauses; translated the app's wording |
 | Sarvam Translate | Puts the policy's own lines into the user's language |
 | Bulbul v3 | Reads the result aloud |
 
@@ -59,8 +61,8 @@ To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 
 ## Limits
 
-- It checks 11 kinds of promise about life insurance. Anything else is reported as "not found", with a question to ask.
-- Tested on a made-up sample policy and on one genuine document, LIC's public Jeevan Amar policy wording (16 pages, blank schedule). It has not yet been tested on a customer's own filled-in policy.
+- It is built for life insurance. Clause matching uses a language model, so it can still miss a line or answer "not clear" where a person could decide. Always read the cited line.
+- Tested on a made-up sample policy and on two genuine documents, LIC's public Jeevan Amar and Dhan Sanchay policy wordings (blank schedules). It has not yet been tested on a customer's own filled-in policy.
 - Hindi wording was hand-corrected. The other nine Indian languages were translated by Sarvam 105B and still need a native speaker's check.
 - Voice and pages go to Sarvam AI for processing. The app itself stores nothing.
 - This is not legal or financial advice.

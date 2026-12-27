@@ -10,9 +10,15 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 class AppError extends Error { constructor(code) { super(code); this.code = code; } }
 const message = (e) => t(`ui.err.${e.code}`) || t('ui.err.general');
 
-async function api(name, body, query = '') {
+async function api(name, body, { query = '', signal } = {}) {
   const isForm = body instanceof FormData;
-  const res = await fetch(`/api/${name}${query}`, body ? { method: 'POST', body: isForm ? body : JSON.stringify(body), headers: isForm ? {} : { 'Content-Type': 'application/json' } } : {});
+  let res;
+  try {
+    res = await fetch(`/api/${name}${query}`, { signal, ...(body ? { method: 'POST', body: isForm ? body : JSON.stringify(body), headers: isForm ? {} : { 'Content-Type': 'application/json' } } : {}) });
+  } catch (e) {
+    if (e.name === 'AbortError') throw e;
+    throw new AppError('offline');
+  }
   if (!res.ok) throw new AppError((await res.json().catch(() => ({}))).error ?? 'general');
   return res;
 }
@@ -25,6 +31,7 @@ async function setLang(lang) {
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = t(n.dataset.t);
   $('mic-text').textContent = t(state.recorder ? 'ui.stop' : 'ui.record');
+  if (state.stage) stage(state.stage, state.slow);
   stopAudio();
   drawPages();
   if (state.result) { drawResult(); explainClauses(); }
@@ -84,7 +91,7 @@ async function addFiles(list) {
       const file = pdf ? f : await shrink(f);
       // A PDF is read on its own, so its page numbers stay correct.
       if (pdf || state.pages.some((p) => p.pdf)) { state.pages.forEach((p) => p.url && URL.revokeObjectURL(p.url)); state.pages = []; }
-      state.pages.push({ file, pdf, url: pdf ? null : URL.createObjectURL(file) });
+      state.pages = [...state.pages, { file, pdf, url: pdf ? null : URL.createObjectURL(file) }];
     }
   } catch { $('error').textContent = t('ui.err.files'); }
   drawPages();
@@ -94,47 +101,87 @@ function drawPages() {
     const label = p.pdf ? 'PDF' : `${t('ui.photo')} ${i + 1}`;
     const rm = el('button', { type: 'button', textContent: t('ui.remove') });
     rm.setAttribute('aria-label', `${t('ui.remove')}: ${label}`);
-    rm.onclick = () => { if (p.url) URL.revokeObjectURL(p.url); state.pages.splice(i, 1); drawPages(); };
+    rm.onclick = () => { if (p.url) URL.revokeObjectURL(p.url); state.pages = state.pages.filter((x) => x !== p); drawPages(); };
     return el('li', {}, p.pdf ? el('div', { className: 'pdf', textContent: 'PDF' }) : el('img', { src: p.url, alt: label }), el('div', { textContent: p.pdf ? p.file.name : label }), rm);
   }));
 }
 
 /* Comparing */
+const STAGES = ['sending', 'reading', 'comparing'];
+/** Each stage is shown only when that work has really started. */
+function stage(name, slow = false) {
+  Object.assign(state, { stage: name, slow });
+  $('loading').dataset.stage = name ?? '';
+  if (!name) return;
+  $('load-title').textContent = t(`ui.load.${name}`);
+  $('load-note').textContent = t(slow ? 'ui.load.long' : 'ui.load.wait');
+  [...$('stages').children].forEach((li, i) => { li.className = i < STAGES.indexOf(name) ? 'done' : i === STAGES.indexOf(name) ? 'now' : ''; });
+}
+function view(id) {
+  for (const s of ['input', 'loading', 'results']) $(s).hidden = s !== id;
+  scrollTo(0, 0);
+}
+const pause = (ms, signal) => new Promise((ok, no) => {
+  const timer = setTimeout(ok, ms);
+  signal.addEventListener('abort', () => { clearTimeout(timer); no(new DOMException('stopped', 'AbortError')); }, { once: true });
+});
+
+async function readPolicy(signal) {
+  const form = new FormData();
+  state.pages.forEach((p) => form.append('pages', p.file));
+  const { id } = await call('policy', form, { signal });
+  stage('reading');
+  const started = Date.now();
+  for (let failed = 0; ;) {
+    await pause(2000, signal);
+    if (Date.now() - started > 120_000) throw new AppError('slow');
+    if (Date.now() - started > 25_000 && !state.slow) stage('reading', true);
+    try {
+      const r = await call('policy', null, { query: `?id=${id}`, signal });
+      if (r.done) return { id, facts: r.facts, blanks: r.blanks };
+      failed = 0;
+    } catch (e) {
+      // One lost request on a weak connection should not throw away the whole reading.
+      if (!['offline', 'general'].includes(e.code) || ++failed > 3) throw e;
+    }
+  }
+}
+
 async function run() {
+  if (state.stage) return;
   $('error').textContent = '';
   const statement = $('statement').value.trim();
   const fail = (code) => { $('error').textContent = t(`ui.err.${code}`); };
   if (!statement) return fail('no_promise');
   if (!state.pages.length || state.pages.length > 8 || state.pages.reduce((n, p) => n + p.file.size, 0) > MAX_BYTES) return fail('files');
-  $('go').disabled = true;
+  const job = state.job = new AbortController();
+  stage('sending');
+  view('loading');
+  $('loading').focus({ preventScroll: true });
   try {
-    $('status').textContent = t('ui.reading');
-    const form = new FormData();
-    state.pages.forEach((p) => form.append('pages', p.file));
-    const { id } = await call('policy', form);
-    let facts;
-    for (let i = 0; !facts; i++) {
-      if (i > 45) throw new AppError('read');
-      await new Promise((ok) => setTimeout(ok, 2000));
-      const r = await call('policy', null, `?id=${id}`);
-      if (r.done) facts = r.facts;
-    }
-    $('status').textContent = t('ui.comparing');
-    state.result = await call('compare', { statement, facts });
+    // After an error in the last step, the same pages are not sent and read again.
+    if (state.read?.pages !== state.pages) state.read = { pages: state.pages, ...await readPolicy(job.signal) };
+    stage('comparing');
+    const { id, facts, blanks } = state.read;
+    const note = setTimeout(() => stage('comparing', true), 25_000);
+    try { state.result = await call('compare', { statement, facts, blanks, id }, { signal: job.signal }); } finally { clearTimeout(note); }
     state.statement = statement;
     state.isPdf = state.pages[0].pdf;
     state.meanings = {};
     state.open = {};
     for (const d of document.querySelectorAll('[data-wide]')) d.open = wide.matches;
-    $('input').hidden = true;
-    $('results').hidden = false;
     drawResult();
-    scrollTo(0, 0);
+    view('results');
     $('results-title').focus({ preventScroll: true });
     explainClauses();
-  } catch (e) { $('error').textContent = message(e); }
-  $('status').textContent = '';
-  $('go').disabled = false;
+  } catch (e) {
+    view('input');
+    if (e.name !== 'AbortError') {
+      $('error').textContent = message(e);
+      $('error').scrollIntoView({ block: 'center' });
+    } else $('go').focus();
+  }
+  stage(null);
 }
 
 const place = (e) => (state.isPdf ? (e.page ? `${t('ui.page')} ${e.page}` : '') : Number.isInteger(e.file) ? `${t('ui.photo')} ${e.file + 1}` : '');
@@ -198,7 +245,7 @@ function drawResult() {
         el('div', { className: 'said' }, el('span', { className: 'tag', textContent: t('ui.said') }), el('p', { textContent: quoted(c.quote) })),
         el('div', { className: 'written' }, el('span', { className: 'tag', textContent: t('ui.written') }),
           el('p', { className: 'answer', textContent: say(c.say) }), proof(c, i))))));
-  $('questions').replaceChildren(...r.questions.map((q) => el('li', {}, say(q), q.key === 'ask.other' ? ` ${quoted(q.quote)}` : '')));
+  $('questions').replaceChildren(...r.questions.map((q) => el('li', {}, say(q), q.quote ? ` ${quoted(q.quote)}` : '')));
   $('gaps').replaceChildren(...(r.gaps.length ? r.gaps.map((g) => el('li', {}, say(g.say), ...g.evidence.map((e) => clause(e, false)))) : [el('li', { textContent: t('ui.no_gaps') })]));
   $('terms').replaceChildren(...r.terms.map((x) => el('li', {}, say(x.say), ' ', el('span', { className: 'ref', textContent: [...new Set(x.evidence.map(place).filter(Boolean))].join(', ') }))));
 }
@@ -206,7 +253,7 @@ function drawResult() {
 async function explainClauses() {
   const lang = state.lang, result = state.result;
   if (lang === 'en-IN' || state.meanings[lang]) return;
-  const texts = [...new Set([...result.checks, ...result.gaps].flatMap((c) => c.evidence).filter(isClause).map((e) => e.value))].slice(0, 4);
+  const texts = [...new Set([...result.checks, ...result.gaps].flatMap((c) => c.evidence).filter(isClause).map((e) => e.value))].slice(0, 8);
   if (!texts.length) return;
   try {
     const r = await call('translate', { texts, lang });
@@ -261,10 +308,8 @@ function again() {
   state.pages.forEach((p) => p.url && URL.revokeObjectURL(p.url));
   Object.assign(state, { pages: [], result: null, statement: '', meanings: {} });
   $('statement').value = '';
-  $('results').hidden = true;
-  $('input').hidden = false;
   drawPages();
-  scrollTo(0, 0);
+  view('input');
 }
 
 $('lang').append(...Object.entries(NAMES).map(([v, n]) => el('option', { value: v, textContent: n })));
@@ -272,6 +317,7 @@ $('lang').onchange = (e) => setLang(e.target.value);
 $('mic').onclick = toggleMic;
 $('files').onchange = $('camera').onchange = async (e) => { await addFiles([...e.target.files]); e.target.value = ''; };
 $('go').onclick = run;
+$('cancel').onclick = () => state.job?.abort();
 $('listen').onclick = listen;
 $('download').onclick = download;
 $('again').onclick = again;

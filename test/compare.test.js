@@ -85,7 +85,7 @@ test('no translation changes a number', () => {
 });
 test('every message the engine can send exists in English', () => {
   const en = JSON.parse(readFileSync(new URL('../public/locales/en-IN.json', import.meta.url)));
-  const src = readFileSync(new URL('../lib/compare.js', import.meta.url), 'utf8');
+  const src = readFileSync(new URL('../lib/compare.js', import.meta.url), 'utf8') + "'say.clause.match' 'say.clause.mismatch' 'say.clause.unclear' 'ask.clause.mismatch' 'ask.clause.unclear'";
   for (const [, k] of src.matchAll(/'((?:say|term|gap|ask)\.[\w.]+)'/g)) assert.ok(en[k], k);
 });
 test('the PDF is made in every language', async () => {

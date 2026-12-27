@@ -47,9 +47,33 @@
     </div>
 
     <button type="button" class="btn main" id="go" data-t="ui.check"></button>
-    <p class="status" id="status" role="status"></p>
     <p class="error" id="error" role="alert"></p>
     <p class="small" data-t="ui.privacy"></p>
+  </section>
+
+  <section id="loading" hidden tabindex="-1" aria-labelledby="load-title">
+    <svg class="pals" viewBox="0 0 240 170" aria-hidden="true">
+      <ellipse class="ground" cx="120" cy="158" rx="84" ry="7"/>
+      <g class="said-pal">
+        <path class="bubble" d="M26 58h52a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H54l-16 16v-16H26a16 16 0 0 1-16-16V74a16 16 0 0 1 16-16Z"/>
+        <g class="eyes"><circle cx="40" cy="83" r="4.5"/><circle cx="64" cy="83" r="4.5"/></g>
+        <path class="mouth" d="M46 94q6 6 12 0"/>
+      </g>
+      <g class="paper-pal">
+        <path class="sheet" d="M126 24h60l24 24v98a6 6 0 0 1-6 6h-78a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6Z"/>
+        <path class="fold" d="M186 24v18a6 6 0 0 0 6 6h18Z"/>
+        <g class="rows"><path d="M134 104h62"/><path d="M134 118h62"/><path d="M134 132h40"/></g>
+        <path class="found" d="M134 118h62"/>
+        <g class="eyes"><circle cx="150" cy="68" r="5"/><circle cx="180" cy="68" r="5"/></g>
+        <path class="mouth" d="M158 81q7 7 14 0"/>
+        <g class="cheeks"><circle cx="140" cy="79" r="4.5"/><circle cx="190" cy="79" r="4.5"/></g>
+        <g class="lens"><path d="m158 126 14 15"/><circle cx="147" cy="113" r="15"/></g>
+      </g>
+    </svg>
+    <h1 id="load-title" role="status"></h1>
+    <ol class="stages" id="stages" aria-hidden="true"><li></li><li></li><li></li></ol>
+    <p class="help" id="load-note"></p>
+    <button type="button" class="btn ghost" id="cancel" data-t="ui.cancel"></button>
   </section>
 
   <section id="results" hidden>
