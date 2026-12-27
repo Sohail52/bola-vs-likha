@@ -19,6 +19,8 @@ test('a bullet keeps the line it hangs from, and "this" keeps what it refers to'
   const list = passages([page(1, 'The Guaranteed Surrender Value shall be:', '• After the third policy year: 90% of the Single Premium', 'The cover increases by 10% each year. This increase will stop after ten years.')]);
   assert.ok(list.some((l) => /^The Guaranteed Surrender Value shall be: • After.*90%/.test(l.text)));
   assert.ok(list.some((l) => /cover increases.*This increase will stop/.test(l.text)));
+  const chain = passages([page(1, 'The amount paid on death stays equal at first. Thereafter, it increases by 10%. This increase stops in year fifteen.')]);
+  assert.ok(chain.every((l) => l.text.includes('paid on death')));
 });
 test('empty spaces in a sample schedule are noticed, a filled one and a table of rates are not', () => {
   assert.deepEqual(Object.keys(blanks({}, [page(4, SCHEDULE), page(11, RATES)])).sort(), ['paying_term', 'policy_term', 'premium_frequency']);
