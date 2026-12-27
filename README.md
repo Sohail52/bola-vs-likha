@@ -20,7 +20,7 @@ Languages: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
 ## How it avoids guessing
 
 - Sarvam 105B only labels what was said ("pay once", "guaranteed returns"). **Ordinary, tested code decides the verdict** in [`lib/compare.js`](lib/compare.js).
-- Some promises need the policy's own clauses, such as "the income grows 5% every year". Sarvam 105B finds the likely lines, then each line is compared with the promise **by itself**, and a firm answer must come out the same twice. The numbers must agree, lines on another subject are dropped, and lines that disagree give "not clear". The model points at lines by number, so every quote is the policy's own text and page. See [`lib/clauses.js`](lib/clauses.js).
+- Some promises need the policy's own clauses, such as "the income grows 5% every year". Sarvam 105B finds the likely lines, then each line is compared with the promise **by itself**, and a firm answer must come out the same in two of three readings. The numbers must agree, lines on another subject are dropped, and lines that disagree give "not clear". The model points at lines by number, so every quote is the policy's own text and page. See [`lib/clauses.js`](lib/clauses.js).
 - If the paper has a space for a detail but it is empty, as in a sample policy, the answer is "not clear", never a guess.
 - If the paper is silent, the answer is "not found". If the wording is vague or the photo was hard to read, it is "not clear".
 - **Every cited line is checked twice.** A second Document AI job reads the full text of each page. If a line is not on the page it points to, the reference is corrected, or the detail is marked unclear and cannot support a verdict. See [`lib/verify.js`](lib/verify.js).

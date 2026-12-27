@@ -150,7 +150,7 @@
  "ui.load.sending": "Sending your pages...",
  "ui.load.reading": "Reading your policy...",
  "ui.load.comparing": "Comparing it with what the agent said...",
- "ui.load.wait": "This usually takes under a minute. Please keep this page open.",
+ "ui.load.wait": "This can take a minute or two. Please keep this page open.",
  "ui.load.long": "Still working. Long policies take a little more time.",
  "ui.cancel": "Cancel",
  "ui.err.offline": "The internet connection was lost. Check it and try again. Your words and pages are still here.",
