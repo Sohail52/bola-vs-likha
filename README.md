@@ -56,7 +56,8 @@ To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 - `SARVAM_API_KEY` is read only in `lib/sarvam.js`, on the server. The browser never receives it.
 - Uploads: 8 files, 25 pages, 4 MB, checked by their real content. Every route has its own size limit.
 - Usage: limits per visitor per minute and per day, plus a daily total for everyone (250 pages).
-- Counts are kept in Postgres, so they hold across all server instances. Connect a [Neon](https://neon.com) database and set `DATABASE_URL`. The table is created by itself. It holds only counts and a one-way daily code per visitor: no voice, pages or addresses. Without it, each instance counts alone.
+- Counts are kept in Postgres, so they hold across all server instances. Connect a [Neon](https://neon.com) database and set `DATABASE_URL`. The table is created by itself. It holds only counts and a daily code per visitor, made with a server secret: no voice, pages or addresses. Without it, each instance counts alone.
+- With the database connected, each Sarvam call also saves its step, amount, estimated cost and the daily visitor code for about 90 days. The owner can watch these in Grafana: see [`monitoring/setup.md`](monitoring/setup.md).
 - Requests from other websites' pages are refused.
 
 ## Limits
@@ -64,7 +65,7 @@ To deploy on Vercel, import the repo and set `SARVAM_API_KEY`.
 - It is built for life insurance. Clause matching uses a language model, so it can still miss a line or answer "not clear" where a person could decide. Always read the cited line.
 - Tested on a made-up sample policy and on two genuine documents, LIC's public Jeevan Amar and Dhan Sanchay policy wordings (blank schedules). It has not yet been tested on a customer's own filled-in policy.
 - Hindi wording was hand-corrected. The other nine Indian languages were translated by Sarvam 105B and still need a native speaker's check.
-- Voice and pages go to Sarvam AI for processing. The app itself stores nothing.
+- Voice and pages go to Sarvam AI for processing. The app itself stores neither, only the usage numbers described above.
 - This is not legal or financial advice.
 
 Fonts: Noto Sans and Anek, both under the SIL Open Font License ([Noto](public/fonts/OFL.txt), [Anek](public/fonts/web/OFL-Anek.txt)).
