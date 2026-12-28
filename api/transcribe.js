@@ -6,7 +6,9 @@ export const POST = route('transcribe', { minute: 8, day: 40, total: 600, bytes:
   const form = await body.formData();
   const audio = form.get('audio'), lang = form.get('lang');
   if (!(audio instanceof File) || !audio.size || !LANGS.includes(lang)) throw new UserError('general');
-  const text = (await transcribe(audio, lang)).trim();
+  const said = Number(form.get('seconds')); // timed by the browser, only for the usage record
+  const seconds = said > 0 && said <= 30 ? said : 30;
+  const text = (await transcribe(audio, lang, seconds)).trim();
   if (!text) throw new UserError('empty_speech');
   return json({ text });
 });

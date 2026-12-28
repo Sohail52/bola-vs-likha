@@ -47,7 +47,9 @@ async function toggleMic() {
   state.recorder = rec;
   rec.ondataavailable = (e) => parts.push(e.data);
   const timer = setTimeout(() => rec.state === 'recording' && rec.stop(), 29_000);
+  const began = performance.now();
   rec.onstop = async () => {
+    const seconds = (performance.now() - began) / 1000;
     clearTimeout(timer);
     stream.getTracks().forEach((x) => x.stop());
     state.recorder = null;
@@ -59,6 +61,7 @@ async function toggleMic() {
       const form = new FormData();
       form.append('audio', new File(parts, `promise.${type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm'}`, { type }));
       form.append('lang', state.lang);
+      form.append('seconds', seconds.toFixed(1));
       const { text } = await call('transcribe', form);
       $('statement').value = [$('statement').value.trim(), text].filter(Boolean).join(' ');
     } catch (e) { $('error').textContent = message(e); }

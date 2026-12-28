@@ -14,7 +14,7 @@ async function batch(lang, entries) {
   const sys = `Translate the values of this JSON from English to simple, everyday spoken ${NAMES[lang]} that an elderly person with little schooling understands. Address the reader politely.
 The text is from an app that compares what an insurance agent said with the policy paper. "agent", "policy", "premium", "FD", "PDF" stay as the commonly used loanwords in ${NAMES[lang]} script (FD and PDF may stay in Latin).
 Keep keys unchanged. Keep placeholders such as {years} and {amount} exactly as they are. Keep negatives and conditions exact. Return ONLY the JSON object.`;
-  const text = await chat(sys, JSON.stringify(Object.fromEntries(entries)), 8000);
+  const text = await chat('Translate the app wording', sys, JSON.stringify(Object.fromEntries(entries)), 8000);
   return JSON.parse(text.match(/\{[\s\S]*\}/)[0]);
 }
 

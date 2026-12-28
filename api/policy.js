@@ -12,7 +12,7 @@ const worked = (s) => s === 'completed' || s === 'partially_completed';
 export const POST = route('policy', { minute: 3, day: 12, bytes: 4.3e6 }, async (body) => {
   const { files, pages } = await checkUpload((await body.formData()).getAll('pages'));
   await spend('pages:all', pages, PAGES_PER_DAY);
-  return json({ id: (await Promise.all([startExtract(files, SCHEMA), startParse(files)])).join('_') });
+  return json({ id: (await Promise.all([startExtract(files, SCHEMA, pages), startParse(files, pages)])).join('_') });
 });
 
 export const GET = route('policy-status', { minute: 90, shared: false }, async (_, request) => {
