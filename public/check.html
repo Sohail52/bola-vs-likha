@@ -9,12 +9,21 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f6b73c' d='M2 4h16v13H9l-5 5v-5H2z'/><path fill='%231c2440' d='M14 12h16v17H14z'/><path stroke='white' stroke-width='2' d='M17 18h10M17 23h10'/></svg>">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/lang.css">
 </head>
 <body>
 <header>
   <div class="bar">
     <a class="brand" href="/"><span class="b-said">बोला</span><span class="b-written">लिखा</span><span class="b-name">Bola vs Likha</span></a>
-    <label class="lang"><span data-t="ui.language"></span><select id="lang"></select></label>
+    <div class="lang" id="lang">
+      <span class="sr" id="lang-label" data-t="ui.language">Language</span>
+      <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lang-label lang-now">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+        <span id="lang-now"></span>
+        <svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+      <ul role="listbox" aria-labelledby="lang-label" hidden></ul>
+    </div>
   </div>
 </header>
 <main>

@@ -1,6 +1,6 @@
-import { NAMES, startLang } from './lang.js';
+import { languageMenu, startLang } from './lang.js';
 
-const select = document.getElementById('lang');
+const menu = languageMenu((lang) => setLang(lang));
 
 async function setLang(lang, save = true) {
   const words = await (await fetch(`/locales/${lang}.json`)).json();
@@ -8,7 +8,7 @@ async function setLang(lang, save = true) {
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = words[n.dataset.t] ?? n.textContent;
   dots.forEach((d, i) => d.setAttribute('aria-label', words[`land.said${i + 1}`]));
-  select.value = lang;
+  menu.set(lang);
   fit();
 }
 
@@ -40,7 +40,7 @@ function play(i = 0) {
 }
 document.querySelector('.stage').onclick = () => { clearTimeout(timer); show((cases.findIndex((c) => c.classList.contains('on')) + 1) % cases.length); };
 
-for (const [value, textContent] of Object.entries(NAMES)) select.append(Object.assign(document.createElement('option'), { value, textContent }));
-select.onchange = () => setLang(select.value);
-await setLang(startLang(), false).catch(() => {});
+const first = startLang();
+menu.set(first);
+await setLang(first, false).catch(() => {});
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(0); else play();

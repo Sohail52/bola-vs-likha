@@ -8,9 +8,7 @@ header{background:var(--ink);color:#fff}
 .b-said{background:var(--said);color:var(--ink);padding:.1rem .6rem;border-radius:.6rem .6rem 0 .6rem}
 .b-written{background:#fff;color:var(--ink);padding:.1rem .6rem;margin-top:.5rem;margin-left:-.25rem}
 .b-name{margin-left:.7rem;font-weight:500;font-size:.95rem}
-.lang{display:flex;gap:.5rem;align-items:center;font-size:.9rem}
-.lang span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-select{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:.4rem;padding:.45rem .5rem;min-height:2.75rem}
+.lang{position:relative}
 main{max-width:46rem;margin:auto;padding:1.5rem 1rem 4rem}
 h1,h2,.brand{font-family:Anek,Noto,sans-serif}
 h1{font-size:clamp(1.6rem,5.8vw,2.3rem);line-height:1.25;margin:.3rem 0 .6rem;font-weight:700;text-wrap:balance}
@@ -25,7 +23,7 @@ button,.btn{font:inherit;cursor:pointer}
 .btn.main{background:var(--ink);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}
 #go{width:100%;font-size:1.15rem;min-height:3.5rem}
 button:disabled{opacity:.55;cursor:default}
-:is(button,select,textarea,a):focus-visible,.sr:focus-visible~.add label,summary:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+:is(button,textarea,a):focus-visible,.sr:focus-visible~.add label,summary:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .link{background:none;border:0;padding:.5rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;font-weight:600;text-align:left}
 .mic{margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:4.5rem;border:0;border-radius:1.1rem 1.1rem 0 1.1rem;background:var(--said);color:var(--ink);font-size:1.25rem;font-weight:700}
 .mic[aria-pressed=true]{background:var(--bad);color:#fff}
