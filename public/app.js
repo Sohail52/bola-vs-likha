@@ -1,4 +1,4 @@
-import { NAMES, startLang } from './lang.js';
+import { languageMenu, startLang } from './lang.js';
 
 const $ = (id) => document.getElementById(id);
 const MAX_BYTES = 4e6;
@@ -27,6 +27,7 @@ const call = async (...a) => (await api(...a)).json();
 async function setLang(lang) {
   state.words = await (await fetch(`/locales/${lang}.json`)).json();
   state.lang = lang;
+  menu.set(lang);
   try { localStorage.setItem('lang', lang); } catch { /* private mode */ }
   document.documentElement.lang = lang;
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = t(n.dataset.t);
@@ -315,8 +316,7 @@ function again() {
   view('input');
 }
 
-$('lang').append(...Object.entries(NAMES).map(([v, n]) => el('option', { value: v, textContent: n })));
-$('lang').onchange = (e) => setLang(e.target.value);
+const menu = languageMenu(setLang);
 $('mic').onclick = toggleMic;
 $('files').onchange = $('camera').onchange = async (e) => { await addFiles([...e.target.files]); e.target.value = ''; };
 $('go').onclick = run;
@@ -326,6 +326,6 @@ $('download').onclick = download;
 $('again').onclick = again;
 $('sample').onclick = sample;
 const first = startLang();
-$('lang').value = first;
+menu.set(first);
 await setLang(first);
 if (new URLSearchParams(location.search).has('sample')) sample();
