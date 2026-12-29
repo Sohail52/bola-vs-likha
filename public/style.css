@@ -103,7 +103,7 @@ ol li,ul.plain li{margin-bottom:.6rem;padding-left:.2rem}
 
 @media(max-width:34rem){.pair{grid-template-columns:1fr}.said{margin-right:18%}.written{margin:-.4rem 0 0 6%;padding-top:1.1rem}.b-name{display:none}
   body{font-size:1rem;line-height:1.5}
-  .bar{padding:.4rem 1rem}
+  .bar{--side:.8rem;padding:.4rem var(--side)}
   main{padding:.7rem .8rem 1.5rem}
   h1{font-size:1.4rem;margin:.2rem 0}
   .link{padding:.45rem 0;font-size:1rem}
