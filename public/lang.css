@@ -6,7 +6,7 @@
 .lang .chev{stroke-width:2.4;transition:rotate .2s}
 .lang [aria-expanded=true] .chev{rotate:180deg}
 #lang-now,.lang li b{font-family:Names,Anek,Noto,sans-serif;font-weight:700;line-height:1.5;padding-top:.12em}
-.lang ul{position:absolute;top:calc(100% + .5rem);right:0;width:min(21rem,calc(100vw - 2rem));max-height:calc(100svh - 5rem);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:.2rem;margin:0;padding:.5rem;list-style:none;background:#fff;color:#1c2440;border-radius:1.1rem 0 1.1rem 1.1rem;box-shadow:0 0 0 1px rgb(28 36 64/.08),0 1.2rem 2.6rem -.6rem rgb(28 36 64/.45)}
+.lang ul{position:absolute;top:calc(100% + .5rem);right:0;width:21rem;max-height:calc(100svh - 5rem);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:.2rem;margin:0;padding:.5rem;list-style:none;background:#fff;color:#1c2440;border-radius:1.1rem 0 1.1rem 1.1rem;box-shadow:0 0 0 1px rgb(28 36 64/.08),0 1.2rem 2.6rem -.6rem rgb(28 36 64/.45)}
 .lang ul[hidden]{display:none}
 .lang li{display:flex;flex-direction:column;justify-content:center;min-height:3.25rem;margin:0;padding:.2rem .8rem;border-radius:.75rem .75rem 0 .75rem;cursor:pointer;-webkit-user-select:none;user-select:none}
 .lang li b{font-size:1.1rem;line-height:1.35}
@@ -16,6 +16,8 @@
 .lang li[aria-selected=true] small{color:inherit}
 .lang :is(button,li):focus-visible{outline:3px solid #2456c9;outline-offset:2px}
 .lang li:focus-visible{outline-offset:-3px}
+/* On phones the menu spans the page, edge to edge with the logo and the main button. */
+@media(max-width:34rem){.lang ul{width:calc(100vw - 2*var(--side,1rem))}}
 @media(prefers-reduced-motion:no-preference){
   .lang ul{animation:lang-open .16s ease-out;transform-origin:100% 0}
 }
